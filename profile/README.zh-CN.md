@@ -20,12 +20,12 @@
 
 ## 为什么做 `touched.page`
 
-当下的书影音游平台同时丢掉了两件事：不再是顺手的个人整理工具，也把真实品味压扁成了单一媒介孤岛里的全局均分榜。`touched.page` 把游戏、影视、书籍与唱片收进同一个 **个人媒体库** 与 **个人博客**——由作品发现同频之人，再由人带你跨过媒介围墙。
+当下的书影音游平台同时丢掉了两件事：不再是顺手的个人整理工具，也把真实品味压扁成了单一媒介孤岛里的全局均分榜。`touched.page` 把游戏、影视、书籍与唱片收进同一个 **个人媒体库** 与 **个人博客**——由作品发现同频之人，再由人发现跨媒介作品。
 
-- **`N = 1` 个人工具优先**：Playnite 左侧目录树 + Emby 剧场舞台、主观五档（`夯 · 顶级 · 人上人 · NPC · 拉完了`）、全站严格 2 个概念（**评价** + **随笔**）、站内联邦目录搜索（Bangumi / Steam / VNDB / Apple Music / Google Books，可选 TMDB / IGDB）、歌单式 `/t/:id` 分享主题与个人空间 WebSocket 实时热刷。
-- **默认匿名与完整撤回权**：外部 OAuth 只作登录与防滥用钥匙（绝不自动复制头像、昵称或主页），外链与绑定默认关闭，评价永久禁评（`403`）防评分出警，静音永久私密，OAuth 解绑防锁死（`409`），改名设 7 天冷却，NSFW 封面客户端直连且绝不经服务端代理缓存。
-- **强分布、弱中心，不做过度工程**：借 Nostr 的图文物理分离与 CORS `touched.json v1` 数据主权，而不把高频编辑的个人库改造成事件溯源。随时全量 JSON/OPML 导出、单容器自建 [`touched-node`](https://github.com/touched-page/touched-node)（内置 PGlite）、浏览器直连同好独立节点，以及 12 个安全工具的官方 [`touched-page/mcp`](https://github.com/touched-page/mcp)（强制私密草稿）。
-- **纯净碳黑画廊（`#09090B`）与瓷白亮色（`#F4F5F8`）**：中性碳黑画布 + `1px` 柔白顶光突出 2:3 作品海报，Simple Icons 官方矢量标 + 饱满 `VN` 几何圆标，移动端独立走 0ms 软切页悬浮底栏与 iOS 二级钻取 `/settings`。
+- **`N = 1` 个人工具优先**：Playnite 左侧目录树 + Emby 剧场舞台、主观五档排榜（`夯 · 顶级 · 人上人 · NPC · 拉完了`，桌面采用 `96px` 左侧胶囊列 + `#tp-tier-hover-card` 悬浮玻璃卡片，移动端 3 列海报画廊）、全站严格 2 个概念（**评价** + **随笔**，公开评价严格要求 `1..5` 分且自动排除未打分/`ready` 条目）、Tab 3 个人覆盖信息（`custom_title` / `category` / `subtype` / `creator` / `release_year` / 封面 / 背景 / NSFW + `48×72px` 多来源选封面与个人库合并/撤销/拆分）、解耦的个人 `#tag` 与 `/works/:id` 共识标签、随笔正文内实时水合 `<touched-work-card>`、歌单式 `/t/:id` 分享主题（`88×132px` 只读排榜墙）以及个人空间 WebSocket 实时同步。
+- **免扩展 URL 直抓与 10 源免密钥搜索（`84` 个认证来源）**：直接在 `/works/search` 或移动端 PWA `/share` 粘贴任意作品链接，即可通过 MIT 开源 [`workers/catalog-edge`](https://github.com/touched-page/touched-node/tree/main/workers/catalog-edge)（`https://catalog.touched.page`）自动解析——覆盖 NeoDB 同级站点以及中日韩网文、轻小说文库与出版图书等 `84` 个认证来源，并内置 **10 个免密钥联邦搜索源**（RanobeDB、小説家になろう、OpenLibrary、MangaUpdates、AniList、IMDb、MAL/Jikan、GOG、Apple Podcasts、MusicBrainz）及浏览器直连开放 API（Bangumi、VNDB、iTunes、Google Books、AniList + 本地 BYOK TMDB/OMDb）。核心服务端对外发起 **0 次** 外部目录 HTTP 请求；MV3 浏览器扩展作为可选伴侣，专门解决 Cloudflare/WAF/需登录站点（`challenge_blocked`）以及浏览时一键收录。
+- **默认匿名与完整撤回权**：外部 OAuth 只作登录与防滥用钥匙（绝不自动复制头像、昵称或主页），外链与绑定默认关闭，评价永久禁评（`403`）防评分出警，静音永久私密，OAuth 解绑防锁死（`409`），改名设 7 天冷却，NSFW 封面浏览器直连（`data-no-proxy="1"`），绝不经服务端代理缓存或泄露到 `og:image`。
+- **强分布、弱中心与轻快渲染**：静态 CORS `touched.json v1` 与全量 JSON/OPML 备份导入、单容器自建 [`touched-node`](https://github.com/touched-page/touched-node)（内置 PGlite 与 `workers/catalog-edge`）、浏览器直连同好独立节点、12 个安全工具的官方 [`touched-page/mcp`](https://github.com/touched-page/mcp)（`draft_post` 强制私密草稿）、纯净碳黑画廊（`#09090B`）与瓷白亮色（`#F4F5F8`，`tp_theme` SSR Cookie + `color-scheme: only light`）、纯文字液态玻璃顶栏胶囊（`240ms` Soft-Nav 渐变位移）以及内容哈希不可变静态资源（`/assets/app.<hash>.{css,js}`）。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/zh/library-dark.png" />
@@ -34,23 +34,35 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/zh/work-detail-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/zh/work-detail-light.png" />
-  <img alt="touched.page 作品详情页（评价与随笔双 Tab、同频优先排序与双列卡片网格）" src="https://touched-page.github.io/screenshots/zh/work-detail-light.png" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/zh/tiermaker-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/zh/tiermaker-light.png" />
+  <img alt="touched.page 96px 左侧胶囊排榜墙与悬浮玻璃卡片" src="https://touched-page.github.io/screenshots/zh/tiermaker-light.png" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/zh/url-extract-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/zh/url-extract-light.png" />
+  <img alt="touched.page 新建工作室通过 catalog.touched.page 免扩展直抓作品 URL" src="https://touched-page.github.io/screenshots/zh/url-extract-light.png" />
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/zh/catalog-search-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/zh/catalog-search-light.png" />
-  <img alt="touched.page 站内联邦目录搜索（直连 Bangumi / Steam / Apple Music）" src="https://touched-page.github.io/screenshots/zh/catalog-search-light.png" />
+  <img alt="touched.page 站内联邦目录搜索（10 源免密钥 + 浏览器直连开放 API）" src="https://touched-page.github.io/screenshots/zh/catalog-search-light.png" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/zh/topic-share-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/zh/topic-share-light.png" />
+  <img alt="touched.page 歌单式 /t/:id 分享主题页（88x132px 只读排榜墙）" src="https://touched-page.github.io/screenshots/zh/topic-share-light.png" />
 </picture>
 
 ## 快速上手（主站 · 自建 · MCP · Android）
 
-- **线上主站**：[https://touched.page](https://touched.page)（首次登录自拟马甲、站内搜目录直接入库、随时全量导出 JSON/OPML）
-- **30 秒自建（[`touched-node`](https://github.com/touched-page/touched-node)）**：单容器内置嵌入式 PGlite，自带目录搜索、`/t/:id` 主题页与 `/mcp`。[部署文档](https://touched-page.github.io/zh/guide/self-hosting)。
+- **线上主站**：[https://touched.page](https://touched.page)（首次登录自拟马甲、支持匿名邀请码、站内直接粘贴 URL 或搜索 10 个免密钥源入库、随时全量导出 JSON/OPML）
+- **30 秒自建（[`touched-node`](https://github.com/touched-page/touched-node)）**：单容器内置嵌入式 PGlite 与 MIT `workers/catalog-edge`（可配置 `CATALOG_EDGE_URL` 对接自建 Worker，留空则静默跳过边缘目录），自带 `/t/:id` 主题页与 `/mcp`。[部署文档](https://touched-page.github.io/zh/guide/self-hosting)。
 - **直连 Claude / Cursor / OpenCode**：填入远程 `https://touched.page/mcp` 或运行 `npx -y github:touched-page/mcp`。[MCP 指南](https://touched-page.github.io/zh/guide/mcp)。
-- **Android 薄壳客户端（`touched`）**：**[直接下载 touched-android-v0.1.0-preview.1.apk](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk)**（[使用说明](https://touched-page.github.io/zh/guide/android)）。
+- **移动端 PWA 与 Android 薄壳（`touched`）**：任意手机浏览器可直接使用 PWA `/share` 粘贴链接入库；Android 用户也可**[下载 touched-android-v0.1.0-preview.1.apk](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk)** 获得系统分享直收与端侧零跨域抓取（[使用说明](https://touched-page.github.io/zh/guide/android)）。
 
 ## 生态架构
 
@@ -60,9 +72,12 @@ flowchart TB
     Works["游戏 · 影视动画 · 书籍 · 唱片"] <--> Taste["白盒五档品味重合度"]
     Taste <--> People["默认匿名空间与独立自建节点"]
   end
-  subgraph Clients["Open-Core 采集、目录搜索、AI 与多端客户端（MIT）"]
-    Catalog["站内联邦目录搜索（Bangumi / Steam / VNDB / Apple Music / 图书）"] --> Hub["touched.page 云端主站或 touched-node"]
-    Ext["extension + extension-store (v1.2.0)"] --> Hub
+  subgraph Clients["免扩展站内采集、边缘解析与 Open-Core 多端客户端（MIT）"]
+    Studio["站内新建工作室 (/works/search) & PWA /share"] --> Edge["catalog.touched.page (MIT workers/catalog-edge)\nURL 智能解析 (/v1/extract) & 10 源免密钥搜索 · 84 认证来源"]
+    Studio --> Direct["浏览器直连开放 API (Bangumi / VNDB / iTunes / Google Books / AniList)"]
+    Edge --> Hub["touched.page 云端主站或 touched-node"]
+    Direct --> Hub
+    Ext["可选：extension + extension-store (v1.2.0 · Cloudflare/需登录站与一键收录)"] --> Hub
     Android["touched-android (桌面短名 touched · 系统分享)"] --> Hub
     Frontend["touched-frontend (Vercel 零库前端 + 卡片)"] --> Hub
     MCP["mcp (远程 /mcp + 本地 stdio)"] <--> Hub
@@ -75,11 +90,11 @@ flowchart TB
 
 | 仓库 | 定位 | 文档与在线工具 |
 | --- | --- | --- |
-| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | 单人自建个人媒体库、博客、站内目录搜索、`/t/:id` 分享主题与 `/mcp` 节点（Docker + 嵌入式 PGlite / PostgreSQL） | [自建部署](https://touched-page.github.io/zh/guide/self-hosting) · [系统架构](https://touched-page.github.io/zh/guide/architecture) |
-| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | 零数据库 Vercel 独立前端模板与 `<touched-work-card>` 独立嵌入卡片 | [前端与卡片](https://touched-page.github.io/zh/guide/frontend) |
-| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge（Manifest V3）一键收录扩展（`defaultVisibility: public`）与 `v1.2.0` 12 站点声明式规则包 | [扩展指南](https://touched-page.github.io/zh/guide/extension) · [规则校验器](https://touched-page.github.io/zh/guide/extension#%E5%9C%A8%E7%BA%BF%E8%A7%84%E5%88%99%E5%8C%85%E6%A0%A1%E9%AA%8C%E4%B8%8E-url-%E6%B5%8B%E8%AF%95%E5%99%A8) |
+| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | 单人自建个人媒体库与博客（评价 + 随笔），随仓附带 MIT `workers/catalog-edge`（URL 粘贴直抓与 10 源免密钥搜索）、`/t/:id` 主题、`/mcp` 与嵌入式 PGlite / PostgreSQL | [自建部署](https://touched-page.github.io/zh/guide/self-hosting) · [系统架构](https://touched-page.github.io/zh/guide/architecture) |
+| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | 零数据库 Vercel 独立前端模板（`我 · 随笔 · 库`）与 `<touched-work-card>` 独立嵌入卡片 | [前端与卡片](https://touched-page.github.io/zh/guide/frontend) |
+| [`touched-page/extension`](https://github.com/touched-page/extension) | 可选 Chrome / Edge（MV3）采集伴侣，用于 Cloudflare/WAF/需登录站点与浏览时一键收录（`84` 个认证来源 + `v1.2.0` 12 站点 14 条声明式规则） | [扩展指南](https://touched-page.github.io/zh/guide/extension) · [规则校验器](https://touched-page.github.io/zh/guide/extension#%E5%9C%A8%E7%BA%BF%E8%A7%84%E5%88%99%E5%8C%85%E6%A0%A1%E9%AA%8C%E4%B8%8E-url-%E6%B5%8B%E8%AF%95%E5%99%A8) |
 | [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | 社区声明式站点规则商店注册表（`registry.json` + 自动 ReDoS/徽标/Schema 校验） | [提交规则 PR](https://touched-page.github.io/zh/guide/extension#%E6%8F%90%E4%BA%A4%E4%BD%A0%E7%9A%84%E7%AB%99%E7%82%B9%E8%A7%84%E5%88%99) |
-| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | 轻量级 Android 薄壳客户端（桌面短名 `touched`，支持系统分享直收、端侧零跨域桥接与原生软切页外壳） | [Android 客户端](https://touched-page.github.io/zh/guide/android) · [下载 APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
+| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | 轻量级 Android 薄壳客户端（桌面短名 `touched`），配合 Mobile PWA `/share` 与 `catalog.touched.page`，支持系统分享直收、端侧零跨域桥接与原生软切页 | [Android 客户端](https://touched-page.github.io/zh/guide/android) · [下载 APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
 | [`touched-page/mcp`](https://github.com/touched-page/mcp) | 官方 Model Context Protocol (MCP) 服务端（远程 Streamable HTTP `/mcp` + 本地 `stdio` CLI，12 个安全工具） | [MCP 指南](https://touched-page.github.io/zh/guide/mcp) |
 | [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | 官方网站、产品理念、系统架构、`touched.json v1` 演练场与规则/徽标校验器 | [中文文档](https://touched-page.github.io/zh/) · [协议演练场](https://touched-page.github.io/zh/guide/protocol#%E5%9C%A8%E7%BA%BF%E5%8D%8F%E8%AE%AE%E6%A0%A1%E9%AA%8C%E4%B8%8E%E9%A2%84%E8%A7%88%E6%BC%94%E7%BB%83%E5%9C%BA) |
 | [`touched-page/.github`](https://github.com/touched-page/.github) | 开源组织主页、全生态 8 仓导航与社区协作约定 | [English](https://github.com/touched-page) · [简体中文](https://github.com/touched-page/.github/blob/main/profile/README.zh-CN.md) |
